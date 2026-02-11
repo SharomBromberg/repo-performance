@@ -1,0 +1,19 @@
+<!-- CAPA DE PRESENTACIÓN: Interfaz Gráfica -->
+<ion-list>
+  <!-- 
+    Implementación de trackBy para eficiencia de Hardware.
+    Evita el costo de "Wake up" del CPU en re-renderizados (Choudhary).
+  -->
+  <ion-item *ngFor="let item of items; trackBy: trackByFn" class="animate-fade-in">
+    <ion-label>
+      <h2 class="font-bold">{{ item.name }}</h2>
+      <p>Categoría: {{ item.category }}</p>
+      <p class="text-xs text-slate-400">ID Técnico: {{ item.id }}</p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+
+<!-- Fallback en caso de lista vacía -->
+<div *ngIf="items.length === 0" class="ion-padding ion-text-center">
+  <p class="text-slate-500 text-sm italic">No hay procesos en ejecución para optimizar.</p>
+</div>
